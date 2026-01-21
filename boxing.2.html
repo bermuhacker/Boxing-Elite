@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNAX BERMÚDEZ | PROYECTO ELITE BOXING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --ring-red: #bc0000;
+            --ring-blue: #0033cc;
+            --gold: #d4af37;
+            --black: #050505;
+            --gray: #121212;
+            --light-gray: #1e1e1e;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Oswald', sans-serif;
+            margin: 0;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.8;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
+            url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 15px solid var(--gray);
+            border-image: linear-gradient(var(--ring-red), var(--ring-blue)) 1;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue';
+            font-size: clamp(4rem, 10vw, 8rem);
+            letter-spacing: 8px;
+            text-shadow: 6px 6px 0px var(--ring-red);
+            margin: 0;
+            line-height: 0.9;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-family: 'Bebas Neue';
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        .hero .author {
+            font-size: 1.8rem;
+            margin-top: 30px;
+            background: var(--white);
+            color: var(--black);
+            padding: 8px 40px;
+            transform: skewX(-15deg);
+            font-weight: bold;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(0,0,0,0.95);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--ring-red);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 5px 15px;
+            font-family: 'Bebas Neue';
+            font-size: 1.3rem;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover { color: var(--gold); transform: translateY(-3px); }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 25px;
+        }
+
+        .section-card {
+            background: var(--gray);
+            padding: 50px;
+            margin-bottom: 80px;
+            border-left: 12px solid var(--ring-red);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Imagen decorativa interna */
+        .section-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            margin: 20px 0;
+            border: 1px solid var(--gold);
+            filter: grayscale(100%) contrast(120%);
+            transition: 0.5s;
+        }
+        .section-image:hover { filter: grayscale(0%); }
+
+        h2 {
+            font-family: 'Bebas Neue';
+            font-size: 4.5rem;
+            color: var(--gold);
+            margin-top: 0;
+            margin-bottom: 25px;
+            line-height: 1;
+        }
+
+        h3 {
+            font-family: 'Bebas Neue';
+            font-size: 2.2rem;
+            color: var(--ring-red);
+            margin-top: 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: #ccc;
+            text-align: justify;
+        }
+
+        strong { color: var(--white); font-weight: 500; }
+
+        /* --- ELEMENTS --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            font-family: 'Oswald';
+        }
+
+        th {
+            background: var(--ring-red);
+            padding: 20px;
+            font-size: 1.8rem;
+            font-family: 'Bebas Neue';
+            text-align: left;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 1.1rem;
+        }
+
+        .drill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        .drill-list li {
+            background: var(--light-gray);
+            padding: 30px;
+            border-bottom: 5px solid var(--ring-blue);
+            transition: 0.3s;
+        }
+
+        .drill-list li:hover { transform: scale(1.02); background: #252525; }
+
+        .drill-list b {
+            font-family: 'Bebas Neue';
+            color: var(--gold);
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            background: #000;
+            padding: 20px;
+            border: 1px solid var(--gold);
+        }
+
+        .stat-item span { font-size: 2.5rem; color: var(--gold); font-family: 'Bebas Neue'; display: block;}
+
+        footer {
+            background: #000;
+            padding: 100px 20px;
+            text-align: center;
+            border-top: 5px solid var(--ring-red);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            .section-card { padding: 25px; }
+            h2 { font-size: 3rem; }
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="hero">
+    <h1>BOXING ELITE PROJECT</h1>
+    <div class="subtitle">MAXIMIZANDO EL POTENCIAL ATLÉTICO</div>
+    <div class="author">BY UNAX BERMÚDEZ</div>
+    <p style="margin-top:30px;letter-spacing:5px; color:white; opacity: 0.7;">LAUDIOALDE · 50 HORAS DE ALTO RENDIMIENTO</p>
+</header>
+
+<nav>
+    <a href="#filosofia">FILOSOFÍA</a>
+    <a href="#planificacion">PLAN 50H</a>
+    <a href="#metodologia">METODOLOGÍA</a>
+    <a href="#tecnica">TÉCNICA</a>
+    <a href="#equipamiento">EQUIPAMIENTO</a>
+    <a href="#fisico">PREP. FÍSICA</a>
+    <a href="#psicologia">MENTALIDAD</a>
+    <a href="#nutricion">NUTRICIÓN</a>
+    <a href="#tactica">ANÁLISIS TÁCTICO</a>
+    <a href="#valores">ÉTICA Y VALORES</a>
+</nav>
+
+<div class="container">
+
+    <section id="filosofia" class="section-card">
+        <h2>01. Misión y Filosofía Deportiva</h2>
+        <p>
+            El proyecto <strong>Boxing Elite</strong> no es simplemente un curso de defensa personal; es una arquitectura integral de formación humana y deportiva diseñada por <strong>Unax Bermúdez</strong>. En el contexto actual, el boxeo se posiciona como una de las herramientas más potentes para el desarrollo de la <strong>inteligencia emocional</strong> y la disciplina férrea.
+        </p>
+        <p>
+            Bajo el amparo de <strong>Laudioalde Lanbide Eskola</strong>, este programa busca desmitificar los prejuicios asociados a los deportes de contacto. No enseñamos a pelear, enseñamos a <strong>gestionar el miedo</strong>, a dominar la fatiga y a cultivar un respeto profundo por el compañero de entrenamiento, quien se convierte en el espejo de nuestras propias limitaciones y progresos.
+        </p>
+        <div class="stat-grid">
+            <div class="stat-item"><span>100%</span> DISCIPLINA</div>
+            <div class="stat-item"><span>0%</span> VIOLENCIA</div>
+            <div class="stat-item"><span>HIGH</span> PERFORMANCE</div>
+        </div>
+    </section>
+
+    <section id="planificacion" class="section-card" style="border-left-color: var(--ring-blue);">
+        <h2>02. Estructura Cronológica (50 Horas)</h2>
+        <p>
+            Una planificación de 50 horas requiere una optimización quirúrgica del tiempo. El cronograma se divide en cuatro bloques evolutivos, asegurando que el alumno pase de la base mecánica a la fluidez táctica de forma segura.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Bloque</th>
+                    <th>Contenidos Estratégicos</th>
+                    <th>Carga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fase 1: Motor Interno</strong></td>
+                    <td>Acondicionamiento metabólico, fuerza explosiva y propiocepción.</td>
+                    <td>15 Horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Fase 2: Biomecánica</strong></td>
+                    <td>Estudio del golpeo, cadena cinética y rotación de cadera.</td>
+                    <td>15 Horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Fase 3: El Arte de Evadir</strong></td>
+                    <td>Footwork (juego de pies), bloqueos, esquivas y contragolpes.</td>
+                    <td>10 Horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Fase 4: Tactical Ring</strong></td>
+                    <td>Lectura de distancias, sparring controlado y psicología de combate.</td>
+                    <td>10 Horas</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="metodologia" class="section-card">
+        <h2>03. Sistemas de Entrenamiento</h2>
+        <div class="section-image" style="background-image: url('https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=1000&q=80');"></div>
+        <p>Utilizamos métodos de entrenamiento de élite adaptados a la progresión del alumno, combinando el trabajo aeróbico con ráfagas anaeróbicas lácticas.</p>
+        <ul class="drill-list">
+            <li>
+                <b>Shadow Boxing Pro</b>
+                <p>Visualización táctica y corrección frente al espejo para pulir la guardia y los ángulos de salida.</p>
+            </li>
+            <li>
+                <b>Heavy Bag Drills</b>
+                <p>Enfoque en la transferencia de masa, desarrollando la pegada y la resistencia específica.</p>
+            </li>
+            <li>
+                <b>Pad Work (Manoplas)</b>
+                <p>La conexión real. Entrenamiento de timing, reflejos y precisión en movimiento dinámico.</p>
+            </li>
+            <li>
+                <b>Conditioning Circuit</b>
+                <p>HIIT específico que simula la duración y exigencia de un asalto de boxeo profesional.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section id="tecnica" class="section-card" style="border-left-color: var(--gold);">
+        <h2>04. Fundamentos Técnicos Avanzados</h2>
+        <h3>El Jab: El Arma del Maestro</h3>
+        <p>Estudio del golpe más importante. No solo como ataque, sino como herramienta de medida de distancia, distracción y defensa activa. Un jab eficiente ahorra un 40% de energía en el combate.</p>
+        
+        <h3>Defensa Integral</h3>
+        <p>Implementación de la <strong>Guardia Clásica</strong>, la <strong>Guardia de Filadelfia (Shell)</strong> y movimientos de cintura (Cuts y Bobbing & Weaving) para minimizar el daño recibido.</p>
+        
+        <h3>Juego de Pies (Footwork)</h3>
+        <p>La base de todo golpe. Trabajamos desplazamientos laterales, pivoteos y el mantenimiento del centro de gravedad para una estabilidad total en el intercambio.</p>
+    </section>
+
+    <section id="equipamiento" class="section-card">
+        <h2>05. Material y Equipamiento de Élite</h2>
+        <p>El rendimiento óptimo nace del respeto al equipo. En Boxing Elite priorizamos la protección y la calidad ergonómica:</p>
+        <ul class="drill-list">
+            <li style="border-bottom-color: var(--gold);">
+                <b>Guantes de 14/16 oz</b>
+                <p>Específicos para sparring y protección de metacarpianos y muñecas del atleta.</p>
+            </li>
+            <li style="border-bottom-color: var(--gold);">
+                <b>Vendas Profesionales</b>
+                <p>4.5 metros de protección. Técnica de vendado "mexicano" para soporte articular máximo.</p>
+            </li>
+            <li style="border-bottom-color: var(--gold);">
+                <b>Calzado Técnico</b>
+                <p>Botas de caña media para agarre lateral y pivoteo sin riesgo de lesiones de tobillo.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section id="fisico" class="section-card" style="border-left-color: var(--ring-blue);">
+        <h2>06. Preparación Física Específica</h2>
+        <p>Un boxeador es un atleta completo. No basta con saber golpear; el cuerpo debe ser un templo de potencia y resistencia.</p>
+        <h3>Core & Estabilidad</h3>
+        <p>El 70% de la potencia de un golpe nace en las piernas y se transfiere a través del core. Realizamos trabajo de planchas dinámicas y rotaciones con balón medicinal.</p>
+        <h3>Pliometría</h3>
+        <p>Saltos al cajón y ejercicios reactivos para mejorar la explosividad de las fibras tipo IIb, esenciales para el contragolpe fulminante.</p>
+    </section>
+
+    <section id="psicologia" class="section-card">
+        <h2>07. Psicología del Combate</h2>
+        <p>El boxeo se gana con la mente mucho antes de subir al ring. Este apartado se centra en:</p>
+        <p>
+            <strong>Resiliencia bajo presión:</strong> Mantener la claridad mental cuando el lactato sube y el cansancio físico nubla el juicio crítico. 
+            <br><br>
+            <strong>Gestión del Miedo:</strong> Aceptar el impacto como parte del proceso de aprendizaje, transformando la ansiedad en una atención focalizada y aguda.
+        </p>
+    </section>
+
+    <section id="nutricion" class="section-card" style="border-left-color: var(--ring-blue);">
+        <h2>08. Nutrición y Recuperación</h2>
+        <p>Para sostener 50 horas de entrenamiento intenso, la "gasolina" es fundamental.</p>
+        <ul style="font-size: 1.1rem; color: #ccc;">
+            <li><strong>Hidratación Isotónica:</strong> Reposición de sales tras sesiones de alta sudoración.</li>
+            <li><strong>Carga Glucémica:</strong> Estrategia de hidratos de carbono complejos para mantener el glucógeno muscular.</li>
+            <li><strong>Prevención de Lesiones:</strong> Protocolos de movilidad articular y liberación miofascial post-entrenamiento.</li>
+        </ul>
+    </section>
+
+    <section id="tactica" class="section-card">
+        <h2>09. Análisis Táctico y Video-Análisis</h2>
+        <p>En la élite, el conocimiento es poder. Aplicamos tecnología para entender los patrones de movimiento propios y del oponente.</p>
+        <ul class="drill-list">
+            <li style="border-bottom-color: var(--ring-red);">
+                <b>Bio-Feedback</b>
+                <p>Grabación de sesiones de saco para corregir errores posturales milimétricos en la ejecución del golpe.</p>
+            </li>
+            <li>
+                <b>Lectura de Oponente</b>
+                <p>Estudio de los "tells" o vicios técnicos (bajar la mano al lanzar el jab) para desarrollar contragolpes efectivos.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section id="valores" class="section-card" style="border-left-color: var(--gold);">
+        <h2>10. Ética y Valores del Guerrero</h2>
+        <p>El verdadero boxeador proyecta su disciplina fuera del gimnasio. Este último pilar define el carácter del atleta bajo el sello de Unax Bermúdez.</p>
+        <div class="stat-grid">
+            <div class="stat-item"><span>HUMILDAD</span> EN EL ÉXITO</div>
+            <div class="stat-item"><span>CORAJE</span> EN LA ADVERSIDAD</div>
+            <div class="stat-item"><span>RESPETO</span> AL RIVAL</div>
+        </div>
+        <p style="margin-top: 30px;">
+            El objetivo final es formar individuos capaces de enfrentar los retos de la vida con la misma <strong>templanza y estrategia</strong> con la que afrontan un asalto en el cuadrilátero.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <i class="fas fa-hand-fist" style="font-size:3.5rem; color:var(--ring-red); margin-bottom:20px;"></i>
+    <p style="text-align:center; font-family:'Bebas Neue'; font-size: 2.5rem; margin:0; letter-spacing:3px;">UNAX BERMÚDEZ · BOXING ELITE</p>
+    <p style="text-align:center; opacity: 0.6;">PROYECTO INTERMODULAR · GRADO SUPERIOR · LAUDIOALDE</p>
+    <p style="text-align:center; font-size:0.9rem; margin-top:40px;">© 2026 - INGENIERÍA DEL DEPORTE Y RENDIMIENTO TÁCTICO</p>
+</footer>
+
+</body>
+</html>
